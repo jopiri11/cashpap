@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashPap - Terms & Conditions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .terms-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .last-updated {
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        h2 {
+            color: #2c5364;
+            margin: 30px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid #ffd700;
+        }
+
+        h3 {
+            color: #1e3c72;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .warning {
+            background: #f8d7da;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #dc3545;
+            margin: 20px 0;
+            color: #721c24;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3c72;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #ddd;
+        }
+
+        .accept-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 30px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .accept-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .terms-card {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 6px;
+            }
+        }
+
+        .print-btn {
+            background: #6c757d;
+            margin-right: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo">Cash<span>Pap</span></div>
+        <nav>
+            <a href="index.html">Apply for Loan</a>
+            <a href="customer.html">Customer Portal</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="#" onclick="window.print();return false;">📄 Print</a>
+        </nav>
+    </div>
+</div>
+
+<div class="container">
+    <div class="terms-card">
+        <h1>Terms & Conditions</h1>
+        <div class="last-updated">
+            <strong>Last Updated:</strong> May 17, 2026<br>
+            <strong>Effective Date:</strong> May 17, 2026<br>
+            <strong>Version:</strong> 2.0 (CBK Compliant)
+        </div>
+
+        <div class="info-box">
+            <strong>📌 Important Notice:</strong> These Terms & Conditions constitute a legally binding agreement between you ("Borrower", "Customer", "You") and CashPap ("Lender", "We", "Us", "Our"). By applying for a loan, you confirm that you have read, understood, and agree to be bound by these terms.
+        </div>
+
+        <!-- Section 1 -->
+        <h2>1. Definitions</h2>
+        <p>In these Terms & Conditions, the following words shall have the meanings assigned to them:</p>
+        <ul>
+            <li><strong>"Loan"</strong> means the amount of money advanced to you by CashPap.</li>
+            <li><strong>"Principal Amount"</strong> means the original loan amount borrowed.</li>
+            <li><strong>"Interest"</strong> means the fee charged for borrowing, calculated as a percentage of the Principal Amount.</li>
+            <li><strong>"Total Repayment Amount"</strong> means Principal Amount + Interest + Any applicable fees.</li>
+            <li><strong>"Repayment Period"</strong> means the number of days within which the loan must be fully repaid.</li>
+            <li><strong>"Default"</strong> means failure to make a repayment by the due date.</li>
+            <li><strong>"M-Pesa"</strong> means the mobile money transfer service operated by Safaricom PLC.</li>
+            <li><strong>"CBK"</strong> means the Central Bank of Kenya.</li>
+            <li><strong>"DPA"</strong> means the Data Protection Act, 2019 of Kenya.</li>
+        </ul>
+
+        <!-- Section 2 -->
+        <h2>2. Loan Application & Approval</h2>
+        <h3>2.1 Eligibility Criteria</h3>
+        <p>To be eligible for a loan, you must:</p>
+        <ul>
+            <li>Be a citizen or legal resident of Kenya</li>
+            <li>Be at least 18 years of age</li>
+            <li>Have a valid Kenyan national ID card</li>
+            <li>Have an active M-Pesa account registered in your name</li>
+            <li>Have a valid mobile phone number (Safaricom, Airtel, or Telkom)</li>
+            <li>Provide accurate and complete information on the application form</li>
+        </ul>
+
+        <h3>2.2 Application Process</h3>
+        <p>Loan applications are submitted through our website or mobile application. We reserve the right to:</p>
+        <ul>
+            <li>Accept or reject any loan application at our sole discretion</li>
+            <li>Request additional documentation for verification purposes</li>
+            <li>Perform credit checks through licensed credit reference bureaus (CRBs)</li>
+            <li>Verify your identity through third-party verification services</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>⏱ Approval Time:</strong> Loan approval typically takes between 5 to 30 minutes during business hours (Monday-Friday, 8am-6pm). Applications submitted outside business hours will be processed the next business day.
+        </div>
+
+        <!-- Section 3 - Interest & Fees -->
+        <h2>3. Interest Rates & Fees</h2>
+        <p>CashPap charges transparent, one-time interest fees with no hidden charges. The interest rate is calculated as a flat rate on the Principal Amount.</p>
+
+        <table>
+            <thead>
+                <tr><th>Loan Amount (KSh)</th><th>Interest Rate (per loan)</th><th>Processing Fee</th><th>Total Cost (Example)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1,000 - 9,999</td><td>8%</td><td>2% (Min KSh 50)</td><td>10% of principal</td></tr>
+                <tr><td>10,000 - 24,999</td><td>10%</td><td>1.5% (Min KSh 150)</td><td>11.5% of principal</td></tr>
+                <tr><td>25,000 - 50,000</td><td>12%</td><td>1% (Min KSh 250)</td><td>13% of principal</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Example Calculation</h3>
+        <ul>
+            <li>Principal Amount: KSh 10,000</li>
+            <li>Interest (10%): KSh 1,000</li>
+            <li>Processing Fee (1.5%): KSh 150</li>
+            <li><strong>Total Repayment Amount: KSh 11,150</strong></li>
+        </ul>
+
+        <div class="warning">
+            <strong>⚠ Late Payment Penalty:</strong> If you fail to repay on the due date, a late payment fee of <strong>KSh 100 per day</strong> will be charged, up to a maximum of 50% of the principal amount. Your credit score will also be negatively impacted.
+        </div>
+
+        <!-- Section 4 - Repayment -->
+        <h2>4. Repayment Terms</h2>
+        <h3>4.1 Repayment Methods</h3>
+        <p>You may repay your loan through any of the following methods:</p>
+        <ul>
+            <li><strong>M-Pesa Paybill:</strong> Paybill Number <strong>888888</strong> | Account Number: Your Loan ID</li>
+            <li><strong>Customer Portal:</strong> Log in at cashpap.co.ke/customer to make payments via STK Push</li>
+            <li><strong>Bank Transfer:</strong> Equity Bank Account: 1234567890 (Please reference your Loan ID)</li>
+        </ul>
+
+        <h3>4.2 Repayment Period</h3>
+        <p>You may choose a repayment period between <strong>7 to 60 days</strong> at the time of application. Longer repayment periods may be available for repeat customers with good repayment history.</p>
+
+        <h3>4.3 Early Repayment</h3>
+        <p>You may repay your loan early at any time without penalty. Interest will be recalculated based on the actual number of days the loan was outstanding, and any overpayment will be refunded to your M-Pesa account within 24 hours.</p>
+
+        <!-- Section 5 - Default -->
+        <h2>5. Default & Debt Collection</h2>
+        <p>If you fail to repay your loan by the due date, the following actions may be taken:</p>
+        <ol>
+            <li><strong>Day 1-7:</strong> Daily SMS reminders and phone call from our customer care team</li>
+            <li><strong>Day 8-14:</strong> Late payment fees apply (KSh 100/day). Your name may be reported to Credit Reference Bureaus (CRBs).</li>
+            <li><strong>Day 15-30:</strong> Legal demand letter sent via email and registered post. Legal fees will be added to your outstanding balance.</li>
+            <li><strong>After Day 30:</strong> Your account may be referred to an external debt collection agency. Legal action may be commenced to recover the debt plus court costs.</li>
+        </ol>
+
+        <div class="highlight">
+            <strong>📢 Credit Reporting:</strong> CashPap is registered with all major Credit Reference Bureaus in Kenya (CRB Kenya, Metropol, TransUnion). Defaulting on your loan will negatively affect your credit score and your ability to access credit from other financial institutions.
+        </div>
+
+        <!-- Section 6 - Data Protection -->
+        <h2>6. Data Protection & Privacy</h2>
+        <p>CashPap is fully compliant with the <strong>Kenya Data Protection Act (DPA), 2019</strong>. We collect and process your personal data for the following purposes:</p>
+        <ul>
+            <li>Loan application processing and credit assessment</li>
+            <li>Identity verification and fraud prevention</li>
+            <li>Communication regarding your loan (SMS, email, phone calls)</li>
+            <li>Reporting to Credit Reference Bureaus</li>
+            <li>Debt collection (if you default)</li>
+        </ul>
+
+        <h3>6.1 Your Data Rights</h3>
+        <p>Under the DPA 2019, you have the right to:</p>
+        <ul>
+            <li>Access your personal data held by CashPap</li>
+            <li>Request correction of inaccurate or incomplete data</li>
+            <li>Request deletion of your data (subject to legal retention requirements)</li>
+            <li>Lodge a complaint with the Office of the Data Protection Commissioner (ODPC)</li>
+        </ul>
+        <p>To exercise these rights, contact our Data Protection Officer at <strong>dpo@cashpap.co.ke</strong></p>
+
+        <!-- Section 7 - M-Pesa Terms -->
+        <h2>7. M-Pesa Terms</h2>
+        <p>By accepting a loan from CashPap, you authorize us to:</p>
+        <ul>
+            <li>Send loan proceeds directly to your registered M-Pesa account</li>
+            <li>Initiate STK Push payment requests for loan repayments</li>
+            <li>Collect repayments via M-Pesa Paybill</li>
+            <li>Share necessary transaction data with Safaricom for processing</li>
+        </ul>
+        <p>Standard M-Pesa transaction charges apply and are borne by the customer unless stated otherwise.</p>
+
+        <!-- Section 8 - Prohibited Use -->
+        <h2>8. Prohibited Uses of Loans</h2>
+        <p>You agree not to use the loan proceeds for any illegal activities, including but not limited to:</p>
+        <ul>
+            <li>Gambling, betting, or lottery participation</li>
+            <li>Illegal drug purchases</li>
+            <li>Money laundering or terrorist financing</li>
+            <li>Any activity prohibited by Kenyan law</li>
+        </ul>
+
+        <!-- Section 9 - Customer Responsibilities -->
+        <h2>9. Your Responsibilities</h2>
+        <p>As a borrower, you agree to:</p>
+        <ul>
+            <li>Provide accurate and truthful information on your application</li>
+            <li>Notify CashPap immediately of any changes to your contact information</li>
+            <li>Repay your loan in full by the due date</li>
+            <li>Keep your M-Pesa account active and with sufficient funds for repayment</li>
+            <li>Respond to communication from CashPap regarding your loan</li>
+            <li>Not take out multiple loans simultaneously beyond your repayment capacity</li>
+        </ul>
+
+        <!-- Section 10 - Limitation of Liability -->
+        <h2>10. Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, CashPap shall not be liable for:</p>
+        <ul>
+            <li>Indirect, incidental, or consequential damages arising from your use of our services</li>
+            <li>M-Pesa network downtime or technical failures</li>
+            <li>Loss of data or unauthorized access due to your failure to secure your account</li>
+            <li>Any damages exceeding the total amount paid by you to CashPap</li>
+        </ul>
+
+        <!-- Section 11 - Termination -->
+        <h2>11. Termination & Suspension</h2>
+        <p>CashPap reserves the right to:</p>
+        <ul>
+            <li>Suspend or terminate your access to our services if you violate these terms</li>
+            <li>Decline future loan applications if you have defaulted on previous loans</li>
+            <li>Close your account after all outstanding loans are fully repaid</li>
+        </ul>
+
+        <!-- Section 12 - Governing Law -->
+        <h2>12. Governing Law & Dispute Resolution</h2>
+        <p>These Terms & Conditions are governed by the laws of the <strong>Republic of Kenya</strong>. Any disputes arising from these terms shall be resolved as follows:</p>
+        <ol>
+            <li><strong>Step 1 (Internal Resolution):</strong> Contact our customer care at care@cashpap.co.ke or call 0700 123 456</li>
+            <li><strong>Step 2 (Mediation):</strong> If unresolved within 14 days, the dispute shall be referred to the <strong>Central Bank of Kenya</strong> for mediation</li>
+            <li><strong>Step 3 (Arbitration):</strong> Unresolved disputes shall be finally settled by arbitration in Nairobi under the <strong>Nairobi Centre for International Arbitration (NCIA)</strong> rules</li>
+            <li><strong>Step 4 (Court):</strong> Either party may appeal the arbitration award to the High Court of Kenya</li>
+        </ol>
+
+        <!-- Section 13 - Amendments -->
+        <h2>13. Amendments to Terms</h2>
+        <p>CashPap reserves the right to amend these Terms & Conditions at any time. Material changes will be communicated via:</p>
+        <ul>
+            <li>SMS notification to your registered phone number</li>
+            <li>Email notification to your registered email address</li>
+            <li>Notice posted on our website (cashpap.co.ke)</li>
+        </ul>
+        <p>Continued use of our services after changes constitutes acceptance of the amended terms.</p>
+
+        <!-- Section 14 - Contact Information -->
+        <h2>14. Contact Us</h2>
+        <p>If you have any questions about these Terms & Conditions, please contact us:</p>
+        <ul>
+            <li><strong>Customer Care:</strong> 0700 123 456 (Monday-Friday, 8am-6pm)</li>
+            <li><strong>Email:</strong> legal@cashpap.co.ke</li>
+            <li><strong>Physical Address:</strong> 5th Floor, Westlands Business Park, Nairobi, Kenya</li>
+            <li><strong>Postal Address:</strong> P.O. Box 12345-00100, Nairobi, Kenya</li>
+            <li><strong>Data Protection Officer:</strong> dpo@cashpap.co.ke</li>
+        </ul>
+
+        <!-- Signature / Acceptance Section -->
+        <div class="signature-section">
+            <div class="info-box">
+                <strong>✅ By checking the "I Agree" box on our loan application form or by accepting a loan disbursement from CashPap, you acknowledge that you have:</strong><br><br>
+                • Read and understood these Terms & Conditions<br>
+                • Agreed to be bound by all provisions herein<br>
+                • Confirmed that all information provided is true and accurate<br>
+                • Authorized CashPap to perform credit checks and report to CRBs<br>
+                • Consented to receiving communications via SMS, email, and phone calls
+            </div>
+
+            <div class="button-group">
+                <button class="accept-btn" onclick="acceptTerms()">✓ I Accept the Terms & Conditions</button>
+                <button class="accept-btn print-btn" onclick="window.print()">🖨 Print for Your Records</button>
+            </div>
+            <div id="acceptMessage" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>CashPap is a registered Digital Credit Provider under the Central Bank of Kenya (License No. DCP/2026/123 pending)</p>
+    <p style="margin-top: 10px;">© 2026 CashPap. All rights reserved. | <a href="index.html" style="color: #ffd700;">Apply for Loan</a> | <a href="terms.html" style="color: #ffd700;">Terms</a></p>
+    <p style="margin-top: 10px; font-size: 12px;">Responsible lending: Borrow only what you can afford to repay</p>
+</div>
+
+<script>
+    function acceptTerms() {
+        // Store acceptance in localStorage
+        localStorage.setItem('termsAccepted', 'true');
+        localStorage.setItem('termsAcceptedDate', new Date().toISOString());
+        
+        document.getElementById('acceptMessage').innerHTML = `
+            <div class="highlight" style="background: #d4edda; border-left-color: #28a745;">
+                ✅ Thank you for accepting our Terms & Conditions. You will be redirected to the loan application page...
+            </div>
+        `;
+        
+        // Redirect to loan application after 2 seconds
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 2000);
+    }
+
+    // Check if already accepted
+    window.onload = function() {
+        if(localStorage.getItem('termsAccepted') === 'true') {
+            const acceptedDate = new Date(localStorage.getItem('termsAcceptedDate'));
+            document.getElementById('acceptMessage').innerHTML = `
+                <div class="info-box">
+                    ℹ️ You previously accepted these Terms & Conditions on ${acceptedDate.toLocaleDateString()}. 
+                    Please review any changes above.
+                </div>
+            `;
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashPap - Customer Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Login Card */
+        .login-card, .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 50px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #1a1a2e;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Dashboard Styles */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-pending { background: #ff9800; color: white; }
+        .status-approved { background: #4caf50; color: white; }
+        .status-rejected { background: #f44336; color: white; }
+        .status-repaid { background: #2196f3; color: white; }
+
+        .loan-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .loan-detail {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .loan-detail:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .value {
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        .repayment-btn {
+            background: #4caf50;
+            margin-top: 15px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            margin-top: 20px;
+        }
+
+        .history-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .close-modal {
+            float: right;
+            cursor: pointer;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Login Section -->
+    <div id="loginSection" class="login-card">
+        <div class="logo">Cash<span>Pap</span></div>
+        <h3 style="text-align: center; margin-bottom: 25px;">Customer Login</h3>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>📱 Phone Number</label>
+                <input type="tel" id="loginPhone" placeholder="0712345678" required>
+            </div>
+            <div class="form-group">
+                <label>🆔 ID Number</label>
+                <input type="text" id="loginId" placeholder="12345678" required>
+            </div>
+            <button type="submit" class="btn">Login →</button>
+        </form>
+        <div id="loginError" style="margin-top: 15px;"></div>
+        <p style="text-align: center; margin-top: 20px; color: #666;">
+            <a href="index.html" style="color: #667eea;">← Apply for a new loan</a>
+        </p>
+    </div>
+
+    <!-- Dashboard Section (hidden initially) -->
+    <div id="dashboardSection" class="dashboard-card" style="display: none;">
+        <div class="header">
+            <div class="logo" style="font-size: 24px; margin: 0;">Cash<span>Pap</span></div>
+            <button onclick="logout()" style="background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer;">Logout</button>
+        </div>
+        
+        <div id="customerInfo"></div>
+        
+        <!-- Active Loans -->
+        <h3 style="margin: 20px 0 10px 0;">💰 Active Loans</h3>
+        <div id="activeLoans"></div>
+        
+        <!-- Loan History -->
+        <h3 style="margin: 20px 0 10px 0;">📜 Loan History</h3>
+        <div id="loanHistory"></div>
+    </div>
+</div>
+
+<!-- Repayment Modal -->
+<div id="repayModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeRepayModal()">&times;</span>
+        <h3>💰 Make Repayment</h3>
+        <p>Loan ID: <strong id="repayLoanId"></strong></p>
+        <p>Amount to pay: <strong id="repayAmount"></strong></p>
+        <p>M-Pesa Number: <strong id="repayPhone"></strong></p>
+        <div class="form-group">
+            <label>M-Pesa PIN</label>
+            <input type="password" id="repayPin" placeholder="****" maxlength="4">
+        </div>
+        <button class="btn" style="margin-top: 15px;" onclick="processRepayment()">Confirm Payment</button>
+        <p style="font-size: 12px; margin-top: 10px; color: #999;">Demo PIN: 1234</p>
+    </div>
+</div>
+
+<script>
+    // Sample loan data - in production, this would come from a backend API
+    let allLoans = [
+        { id: 1, name: "John Mwangi", phone: "0712345678", idNumber: "12345678", amount: 10000, days: 30, totalRepay: 11000, repaid: 0, status: "pending", date: "2026-05-01", purpose: "Business" },
+        { id: 2, name: "Mary Wanjiku", phone: "0723456789", idNumber: "87654321", amount: 25000, days: 14, totalRepay: 27500, repaid: 0, status: "approved", date: "2026-05-10", purpose: "Education" },
+        { id: 3, name: "John Mwangi", phone: "0712345678", idNumber: "12345678", amount: 5000, days: 7, totalRepay: 5500, repaid: 5500, status: "repaid", date: "2026-04-15", purpose: "Medical" },
+        { id: 4, name: "Peter Omondi", phone: "0734567890", idNumber: "11223344", amount: 50000, days: 60, totalRepay: 55000, repaid: 20000, status: "approved", date: "2026-05-05", purpose: "Business" },
+    ];
+
+    let currentCustomer = null;
+
+    // Login handler
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const phone = document.getElementById('loginPhone').value;
+        const idNumber = document.getElementById('loginId').value;
+        
+        // Find customer loans
+        const customerLoans = allLoans.filter(loan => loan.phone === phone && loan.idNumber === idNumber);
+        
+        if(customerLoans.length > 0) {
+            currentCustomer = {
+                phone: phone,
+                idNumber: idNumber,
+                name: customerLoans[0].name
+            };
+            showDashboard(customerLoans);
+        } else {
+            document.getElementById('loginError').innerHTML = '<div class="error">❌ No loans found. Please apply for a loan first.</div>';
+        }
+    });
+
+    function showDashboard(loans) {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        
+        // Customer info
+        const totalBorrowed = loans.reduce((sum, l) => sum + l.amount, 0);
+        const totalRepaid = loans.reduce((sum, l) => sum + l.repaid, 0);
+        const outstanding = totalBorrowed + (loans.reduce((sum, l) => sum + (l.totalRepay - l.amount), 0)) - totalRepaid;
+        
+        document.getElementById('customerInfo').innerHTML = `
+            <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, #667eea20, #764ba220); border-radius: 15px;">
+                <h3>👋 Welcome, ${currentCustomer.name}!</h3>
+                <p>📱 ${currentCustomer.phone}</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${(totalRepaid / (totalBorrowed + (loans.reduce((sum,l)=>sum+(l.totalRepay-l.amount),0))) * 100) || 0}%"></div>
+                </div>
+                <p>Total Borrowed: <strong>KSh ${totalBorrowed.toLocaleString()}</strong></p>
+                <p>Total Repaid: <strong>KSh ${totalRepaid.toLocaleString()}</strong></p>
+                <p>Outstanding: <strong>KSh ${outstanding.toLocaleString()}</strong></p>
+            </div>
+        `;
+        
+        // Active loans (pending or approved with balance > 0)
+        const activeLoans = loans.filter(l => l.status !== 'repaid' && (l.status === 'pending' || l.status === 'approved'));
+        const activeHtml = activeLoans.length > 0 ? activeLoans.map(loan => `
+            <div class="loan-card">
+                <div class="loan-detail">
+                    <span class="label">Loan ID:</span>
+                    <span class="value">#${loan.id}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Amount:</span>
+                    <span class="value">KSh ${loan.amount.toLocaleString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Total to Repay:</span>
+                    <span class="value">KSh ${loan.totalRepay.toLocaleString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Repaid:</span>
+                    <span class="value">KSh ${loan.repaid.toLocaleString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Balance:</span>
+                    <span class="value"><strong>KSh ${(loan.totalRepay - loan.repaid).toLocaleString()}</strong></span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Status:</span>
+                    <span class="value"><span class="status-badge status-${loan.status}">${loan.status.toUpperCase()}</span></span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Due Date:</span>
+                    <span class="value">${new Date(new Date(loan.date).getTime() + loan.days * 86400000).toLocaleDateString()}</span>
+                </div>
+                ${loan.status === 'approved' && loan.repaid < loan.totalRepay ? `
+                    <button class="btn repayment-btn" onclick="openRepayModal(${loan.id}, ${loan.totalRepay - loan.repaid}, '${loan.phone}')">💸 Make Payment</button>
+                ` : ''}
+                ${loan.status === 'pending' ? '<p style="color: #ff9800; text-align: center; margin-top: 10px;">⏳ Awaiting approval</p>' : ''}
+            </div>
+        `).join('') : '<p style="text-align: center; color: #666;">No active loans</p>';
+        
+        document.getElementById('activeLoans').innerHTML = activeHtml;
+        
+        // Loan history (repaid loans)
+        const historyLoans = loans.filter(l => l.status === 'repaid');
+        const historyHtml = historyLoans.length > 0 ? historyLoans.map(loan => `
+            <div class="history-item">
+                <div class="loan-detail">
+                    <span class="label">Date:</span>
+                    <span class="value">${new Date(loan.date).toLocaleDateString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Amount:</span>
+                    <span class="value">KSh ${loan.amount.toLocaleString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Total Paid:</span>
+                    <span class="value">KSh ${loan.totalRepay.toLocaleString()}</span>
+                </div>
+                <div class="loan-detail">
+                    <span class="label">Purpose:</span>
+                    <span class="value">${loan.purpose}</span>
+                </div>
+            </div>
+        `).join('') : '<p style="text-align: center; color: #666;">No loan history</p>';
+        
+        document.getElementById('loanHistory').innerHTML = historyHtml;
+    }
+
+    let currentRepayLoan = null;
+
+    function openRepayModal(loanId, amount, phone) {
+        currentRepayLoan = { id: loanId, amount: amount, phone: phone };
+        document.getElementById('repayLoanId').innerText = loanId;
+        document.getElementById('repayAmount').innerHTML = `KSh ${amount.toLocaleString()}`;
+        document.getElementById('repayPhone').innerText = phone;
+        document.getElementById('repayModal').style.display = 'flex';
+    }
+
+    function processRepayment() {
+        const pin = document.getElementById('repayPin').value;
+        
+        if(pin === '1234') {
+            const loan = allLoans.find(l => l.id === currentRepayLoan.id);
+            if(loan) {
+                loan.repaid = loan.totalRepay;
+                loan.status = 'repaid';
+                alert(`✅ Payment of KSh ${currentRepayLoan.amount.toLocaleString()} successful! Thank you.`);
+                closeRepayModal();
+                // Refresh dashboard
+                const customerLoans = allLoans.filter(l => l.phone === currentCustomer.phone && l.idNumber === currentCustomer.idNumber);
+                showDashboard(customerLoans);
+            }
+        } else {
+            alert('❌ Invalid PIN. Demo PIN is 1234');
+        }
+    }
+
+    function closeRepayModal() {
+        document.getElementById('repayModal').style.display = 'none';
+        document.getElementById('repayPin').value = '';
+    }
+
+    function logout() {
+        currentCustomer = null;
+        document.getElementById('loginSection').style.display = 'block';
+        document.getElementById('dashboardSection').style.display = 'none';
+        document.getElementById('loginPhone').value = '';
+        document.getElementById('loginId').value = '';
+        document.getElementById('loginError').innerHTML = '';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('repayModal');
+        if(event.target === modal) {
+            closeRepayModal();
+        }
+    }
+</script>
+</body>
+</html>
